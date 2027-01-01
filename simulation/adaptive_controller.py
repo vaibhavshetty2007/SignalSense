@@ -16,10 +16,10 @@ class AdaptiveController:
     def select(self, queues: list[int], previous: int) -> int:
         """Choose the largest queue, using cyclic order to break ties.
 
-        Because every phase rotates away from the previous approach, even an
-        empty approach gets a turn and cannot be starved by a busy movement.
+        Rotation excludes the prior approach so it cannot receive consecutive
+        green phases, even when its queue remains the largest.
         """
-        order = [(previous + offset) % len(APPROACHES) for offset in range(1, 5)]
+        order = [(previous + offset) % len(APPROACHES) for offset in range(1, len(APPROACHES))]
         return max(order, key=lambda i: (queues[i], -order.index(i)))
 
     def duration(self, queue: int) -> int:
