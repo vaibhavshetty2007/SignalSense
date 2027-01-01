@@ -17,3 +17,8 @@ def test_adaptive_controller_selects_largest_and_bounds_green():
 def test_adaptive_tie_break_rotates():
     controller = AdaptiveController()
     assert controller.select([0, 0, 0, 0], 0) == 1
+
+
+def test_adaptive_does_not_repeat_the_previous_approach():
+    controller = AdaptiveController()
+    assert controller.select([1, 1, 1, 100], 3) != 3
